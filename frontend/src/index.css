@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+    --chart-primary: theme('colors.primary');
+    --chart-accent: theme('colors.accent');
+    --chart-accent-stroke: theme('colors.approval');
+    --chart-border: theme('colors.border');
+    --chart-surface: theme('colors.surface');
+  }
+
+  body {
+    @apply bg-bg text-text antialiased selection:bg-primary selection:text-white;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply tracking-tight;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  :where(a[href], button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid theme('colors.primary');
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .kpi-card {
+    @apply rounded-card border border-border bg-surface p-5 shadow-sm;
+  }
+
+  .data-table {
+    @apply rounded-card border border-border bg-surface overflow-hidden shadow-sm;
+  }
+}
